@@ -581,7 +581,6 @@ import {
 import Layout from "./components/layout/Layout";
 
 // استيراد جميع الصفحات
-import LoginPage from "./pages/Admin/LoginPage";
 import DashboardPage from "./pages/Admin/DashboardPage";
 import InventoryPage from "./pages/Admin/InventoryPage";
 import AppointmentsPage from "./pages/Admin/AppointmentsPage";
@@ -589,6 +588,7 @@ import BloodSalesPage from "./pages/Admin/BloodSalesPage";
 import ReportsPage from "./pages/Admin/ReportsPage";
 import SettingsPage from "./pages/Admin/SettingsPage";
 import HospitalPage from "./pages/Admin/HospitalPage";
+import Login from "./components/layout/Login";
 
 function App() {
   // 1. حالة تسجيل الدخول (Authentication)
@@ -649,18 +649,6 @@ function App() {
       <Routes>
         {/* الصفحة الرئيسية: تحويل إلى تسجيل الدخول */}
         <Route path="/" element={<Navigate to="/login" replace />} />
-
-        {/* صفحة تسجيل الدخول */}
-        <Route
-          path="/login"
-          element={
-            !isAuthenticated ? (
-              <LoginPage onLogin={handleLogin} />
-            ) : (
-              <Navigate to="/dashboard" replace />
-            )
-          }
-        />
 
         {/* جميع الصفحات المحمية داخل Layout */}
         <Route
@@ -760,6 +748,16 @@ function App() {
             }
           />
         </Route>
+        <Route
+          path="/login"
+          element={
+            !isAuthenticated ? (
+              <Login onLogin={handleLogin} />
+            ) : (
+              <Navigate to="/dashboard" replace />
+            )
+          }
+        />
 
         {/* صفحة 404 */}
         <Route
